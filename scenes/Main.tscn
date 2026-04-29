@@ -1,0 +1,77 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = -16.0
+
+[node name="TopBar" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+
+[node name="UrlInput" type="LineEdit" parent="VBox/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Digite uma URL (ex: example.org)"
+
+[node name="GoButton" type="Button" parent="VBox/TopBar"]
+layout_mode = 2
+text = "Ir"
+
+[node name="Options" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+
+[node name="AdBlockToggle" type="CheckButton" parent="VBox/Options"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Bloquear anúncios"
+
+[node name="UltraToggle" type="CheckButton" parent="VBox/Options"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Ultra anônimo"
+
+[node name="VpnToggle" type="CheckButton" parent="VBox/Options"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "VPN"
+
+[node name="ClearSession" type="Button" parent="VBox/Options"]
+layout_mode = 2
+text = "Limpar sessão"
+
+[node name="OutputView" type="RichTextLabel" parent="VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = false
+scroll_following = true
+
+[node name="StatusLabel" type="Label" parent="VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Status"
+
+[node name="HTTPRequest" type="HTTPRequest" parent="."]
+
+[connection signal="pressed" from="VBox/TopBar/GoButton" to="." method="_on_go_button_pressed"]
+[connection signal="pressed" from="VBox/Options/ClearSession" to="." method="_on_clear_session_pressed"]
+[connection signal="toggled" from="VBox/Options/UltraToggle" to="." method="_on_ultra_toggle_toggled"]
+[connection signal="toggled" from="VBox/Options/VpnToggle" to="." method="_on_vpn_toggle_toggled"]
