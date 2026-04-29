@@ -1,0 +1,54 @@
+; Engine configuration file.
+; Void Browser - projeto Godot completo (base)
+
+config_version=5
+
+[application]
+config/name="Void Browser"
+config/description="Navegador experimental em GDScript: leve, open-source e gratuito, com bloqueio agressivo de anúncios, VPN conceitual e modo ultra anônimo."
+run/main_scene="res://scenes/Main.tscn"
+config/features=PackedStringArray("4.2")
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[rendering]
+renderer/rendering_method="forward_plus"
+anti_aliasing/quality/msaa_2d=2
+anti_aliasing/quality/screen_space_aa=1
+
+[network]
+limits/debugger/max_queued_messages=2048
+
+[privacy]
+ephemeral_mode=true
+save_history=false
+save_cache=false
+save_cookies=false
+save_passwords=false
+telemetry_enabled=false
+fingerprint_randomization=true
+
+[content_blocking]
+enabled=true
+block_ads=true
+allow_video_ads=true
+block_tracking=true
+block_popups=true
+
+[vpn]
+enabled=true
+kill_switch=true
+auto_connect=true
+dns_leak_protection=true
+
+[security]
+https_only_mode=true
+sandbox_tabs=true
+anti_fingerprinting=true
+
+[opensource]
+license="MIT"
+repository_url="https://example.com/void-browser"
